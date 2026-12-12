@@ -12,8 +12,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const petitions = [
   {
-    id: 'can-petition-area-tell-attorney-general-kris-mayes-to-not-appeal-the-jensen-v-shinn-remedial-order',
-    scriptSrc: 'https://actionnetwork.org/widgets/v6/petition/tell-attorney-general-kris-mayes-to-not-appeal-the-jensen-v-shinn-remedial-order?format=js&source=web-action-page',
+    id: 'can-petition-area-withdraw-the-appeal',
+    scriptSrc: 'https://actionnetwork.org/widgets/v6/petition/withdraw-the-appeal?format=js&source=web-action-page',
     title: 'Stop Fighting the Fix: Withdraw the Prison Health Care Appeal',
     description: 'Tell Gov. Hobbs, AG Mayes, and Director Thornell to withdraw the appeal and fix prison health care.',
   },
