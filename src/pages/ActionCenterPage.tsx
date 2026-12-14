@@ -12,6 +12,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const petitions = [
   {
+    id: 'can-petition-area-withdraw-the-appeal',
+    scriptSrc: 'https://actionnetwork.org/widgets/v6/petition/withdraw-the-appeal?format=js&source=web-action-page',
+    title: 'Stop Fighting the Fix: Withdraw the Prison Health Care Appeal',
+    description: 'Tell Gov. Hobbs, AG Mayes, and Director Thornell to withdraw the appeal and fix prison health care.',
+  },
+  {
     id: 'can-petition-area-sign-now-let-arizonas-non-violent-offenders-work-support-their-families-and-come-home',
     scriptSrc: 'https://actionnetwork.org/widgets/v6/petition/sign-now-let-arizonas-non-violent-offenders-work-support-their-families-and-come-home?format=js&source=widget',
     title: 'Let Arizona\'s Non-Violent Offenders Work, Support Their Families, and Come Home',
@@ -22,12 +28,6 @@ const petitions = [
     scriptSrc: 'https://actionnetwork.org/widgets/v6/petition/governor-hobbs-sign-the-funding-bill-arizonas-prison-oversight-office-cant-wait?format=js&source=widget',
     title: 'Governor Hobbs: Sign the Funding Bill — Arizona\'s Prison Oversight Office Can\'t Wait',
     description: 'Urge Governor Hobbs to sign the funding bill for Arizona\'s independent prison oversight office.',
-  },
-  {
-    id: 'can-petition-area-tell-governor-hobbs-attorney-general-kris-mayes-and-director-ryan-thornell-withdraw-the-jensen-appeal',
-    scriptSrc: 'https://actionnetwork.org/widgets/v6/petition/tell-governor-hobbs-attorney-general-kris-mayes-and-director-ryan-thornell-withdraw-the-jensen-appeal?format=js&source=widget',
-    title: 'Tell Governor Hobbs, Attorney General Mayes, and Director Thornell: Withdraw the Jensen Appeal',
-    description: 'Call on Arizona leaders to withdraw the Jensen appeal and stand for accountability.',
   },
 ];
 
