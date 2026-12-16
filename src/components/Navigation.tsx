@@ -28,6 +28,7 @@ const NAV_LINKS: NavItem[] = [
   { label: 'Partners', path: '/partners' },
   { label: 'Resources', path: '/resources' },
   { label: 'News', path: '/news' },
+  { label: 'Voices', path: '/voices' },
   { label: 'Events', path: '/events' },
   { label: 'Contact', path: '/contact' },
 ];

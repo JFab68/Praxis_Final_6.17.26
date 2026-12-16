@@ -43,11 +43,11 @@ export default function NewsPage() {
 
   return (
     <div style={{ position: 'relative', zIndex: 2, background: '#050A0F' }}>
-      <SEOHead title="News & Updates" description="Stay informed on Arizona criminal legal system reform. Latest news, campaign updates, and stories from Praxis Initiative." path="/news" />
+      <SEOHead title="News & Updates" description="Stay informed on Arizona criminal legal system reform. Latest news, campaign updates, and guest Voices from Praxis advocates and partners." path="/news" />
       <PageHero
         eyebrow="News & Updates"
-        title="News & Blog"
-        subtitle="Updates on our campaigns, policy developments, and perspectives from the front lines of criminal legal system reform in Arizona."
+        title="News & Voices"
+        subtitle="Updates on our campaigns, policy developments, and guest perspectives from the front lines of criminal legal system reform in Arizona."
         backgroundImage="/images/hero-capitol.webp"
         gradientAccent="#008C8C"
       />
@@ -59,6 +59,22 @@ export default function NewsPage() {
 
       <section ref={contentRef} style={{ paddingBottom: '120px' }}>
         <div className="content-container">
+          <div style={{ marginBottom: '40px' }}>
+            <Link
+              to="/voices"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                color: '#00CCCC',
+                textDecoration: 'none',
+                fontSize: '14px',
+              }}
+            >
+              Meet our Voices contributors <ArrowRight size={16} />
+            </Link>
+          </div>
+
           {/* Featured Post */}
           {featuredPost && (
             <Link

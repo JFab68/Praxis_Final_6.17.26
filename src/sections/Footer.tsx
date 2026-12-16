@@ -181,7 +181,8 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {[
                 { label: 'Resources Hub', path: '/resources' },
-                { label: 'News & Blog', path: '/news' },
+                { label: 'News & Voices', path: '/news' },
+                { label: 'Voices', path: '/voices' },
                 { label: 'Events', path: '/events' },
                 { label: 'Contact Us', path: '/contact' },
                 { label: 'Donate', path: '/donate' },

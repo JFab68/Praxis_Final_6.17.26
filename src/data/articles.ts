@@ -15,6 +15,8 @@ export interface Article {
   bodyHtml: string;
   charts: string[];
   citations: string[];
+  /** Optional guest author — matches a slug in contributors.ts. */
+  authorSlug?: string;
 }
 
 // ============================================================
@@ -807,6 +809,84 @@ The distance between that 2019 meeting room and the 2023 legislative victory was
       'Firsthand accounts from currently and formerly incarcerated individuals'
     ],
   },
+
+  // ────────────────────────────────────────────
+  // GUEST VOICE: Nancy Atchue — Vote of No Confidence
+  // ────────────────────────────────────────────
+  {
+    slug: 'vote-of-no-confidence',
+    title: 'When Too Much Help Becomes a Vote of No Confidence',
+    headline: 'When Too Much Help Becomes a Vote of No Confidence',
+    subheadline:
+      'Well-intentioned assistance can quietly communicate doubt. A Praxis Voices reflection on reintegration, learned helplessness, and measuring support by growing independence.',
+    date: '2026-12-16',
+    category: 'Voices',
+    featured: false,
+    image: '/images/vote-of-no-confidence.jpg',
+    images: ['/images/vote-of-no-confidence.jpg'],
+    excerpt:
+      'When we repeatedly do for others what they can do themselves, we may signal a lack of confidence in their abilities. Nancy Atchue explores how families and helpers can support people returning from military service, incarceration, or treatment without undermining independence.',
+    seoTitle: 'When Too Much Help Becomes a Vote of No Confidence | Praxis Initiative',
+    seoDescription:
+      'Guest essay by Nancy Atchue: how well-intentioned help after military service, incarceration, or treatment can become a quiet vote of no confidence — and how to support independence instead.',
+    authorSlug: 'nancy-atchue',
+    pullQuotes: [
+      {
+        quote:
+          'Have you ever stopped to consider what we might unintentionally communicate to someone when we repeatedly do things for them that they are capable of doing themselves?',
+        attribution: 'Nancy Atchue',
+      },
+      {
+        quote:
+          'Returning home with a need for support does not mean returning home without abilities, knowledge or resourcefulness.',
+        attribution: 'Nancy Atchue',
+      },
+      {
+        quote:
+          'There is considerable satisfaction in knowing that someone needs us, but there should be equally meaningful satisfaction in watching someone become more confident in their ability to manage without us.',
+        attribution: 'Nancy Atchue',
+      },
+    ],
+    bodyHtml: `
+<p class="article-lede">Have you ever stopped to consider what we might unintentionally communicate to someone when we repeatedly do things for them that they are capable of doing themselves?</p>
+<p>When someone returns home after an extended absence, whether from military service, incarceration or residential treatment, those around them often feel a tremendous desire to make the transition easier. They may arrange appointments, complete paperwork, manage schedules, offer unsolicited advice or intervene when they anticipate a problem. These gestures generally come from a place of genuine concern, but over time, they can communicate something very different from what was intended.</p>
+<p>Imagine being on the receiving end of that assistance. Every time you attempt to make a decision, someone offers what they believe is a better one. When you encounter a problem, someone immediately steps in to resolve it. When you consider taking a risk, someone reminds you of everything that could go wrong.</p>
+<p>At what point might you begin to question your own judgment?</p>
+
+<h2>The unintended message behind our assistance</h2>
+<p>Many individuals returning home are already questioning their abilities, their place in the community and their capacity to manage unfamiliar responsibilities. When others consistently assume those responsibilities on their behalf, it can reinforce the very insecurities they are trying to overcome.</p>
+<p>Over time, someone may become increasingly reluctant to make decisions without consulting others. They may begin seeking reassurance before attempting even relatively simple tasks, not necessarily because they lack the ability to accomplish them, but because they have gradually lost confidence in their own judgment.</p>
+<p>Psychology recognizes a related phenomenon known as learned helplessness, which can develop when individuals repeatedly experience circumstances in which their actions appear to have little influence over outcomes. Although receiving excessive assistance is not necessarily the same experience, consistently being denied opportunities to exercise personal control can contribute to feelings of powerlessness and dependence.</p>
+<p>Ironically, the resulting dependence may reinforce the helper's belief that their continued intervention is necessary. Both individuals can become comfortable in their respective roles without recognizing that the relationship may be working against the very independence they initially hoped to achieve.</p>
+
+<blockquote class="article-pullquote">
+  <p>"Returning home with a need for support does not mean returning home without abilities, knowledge or resourcefulness."</p>
+  <cite>— Nancy Atchue</cite>
+</blockquote>
+
+<h2>Recognizing capabilities rather than limitations</h2>
+<p>As a U.S. Army veteran, I've often reflected on the contrast between the responsibilities entrusted to individuals during military service and the way those same individuals may be perceived when they return home.</p>
+<p>Someone who has successfully navigated unfamiliar environments, managed significant responsibilities and made difficult decisions may suddenly find themselves surrounded by people who question their ability to manage everyday civilian life.</p>
+<p>Similarly, someone returning from incarceration or residential treatment may be viewed primarily through the lens of their past difficulties rather than their present capabilities. While their history may provide valuable context, it should not become the sole measure of what they are capable of accomplishing today.</p>
+<p>Returning home with a need for support does not mean returning home without abilities, knowledge or resourcefulness. Part of rebuilding a meaningful life involves rediscovering those strengths and recognizing how they can be applied to new circumstances.</p>
+
+<h2>Changing the way we measure successful support</h2>
+<p>Perhaps we need to reconsider how we measure the effectiveness of the help we provide.</p>
+<p>Rather than measuring our contribution by how many problems we've solved, appointments we've arranged or difficult situations we've prevented, we might consider whether the person receiving our support is becoming increasingly comfortable managing those responsibilities independently.</p>
+<p>That doesn't mean withdrawing necessary assistance or ignoring legitimate safety concerns. It means recognizing that successful support may gradually change as someone's confidence and capabilities develop.</p>
+<p>For families, friends and helping professionals alike, this can require an adjustment in how we understand our own value within the relationship. There is considerable satisfaction in knowing that someone needs us, but there should be equally meaningful satisfaction in watching someone become more confident in their ability to manage without us.</p>
+<p>After all, isn't that one of the outcomes we were hoping for in the first place?</p>
+<p>I'd welcome hearing from those who have experienced either side of this relationship. Have you ever found that someone else's well-intentioned assistance caused you to question your own abilities? And for those providing support, how do you recognize when your assistance is no longer needed in the same capacity?</p>
+
+<div class="article-cta-section">
+  <h3>Coming Home Is More Than Coming Home</h3>
+  <p>Explore more conversations about rebuilding lives, relationships and independence in Nancy's <a href="https://www.linkedin.com/newsletters/coming-home-7502092855289499648/" target="_blank" rel="noopener noreferrer">Coming Home newsletter</a>.</p>
+  <p><strong>Meet the author:</strong> Read Nancy's <a href="/voices/nancy-atchue">Praxis Voices spotlight</a>, or visit our <a href="/news">News &amp; Voices</a> page for more perspectives from the Praxis community.</p>
+</div>
+`,
+    charts: [],
+    citations: [],
+  },
 ];
 
 export default articles;
@@ -824,4 +904,9 @@ export function getFeaturedArticle(): Article | undefined {
 // Get all articles sorted by date
 export function getAllArticles(): Article[] {
   return [...articles].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+/** Articles by a guest contributor (newest first). */
+export function getArticlesByAuthor(authorSlug: string): Article[] {
+  return getAllArticles().filter((a) => a.authorSlug === authorSlug);
 }

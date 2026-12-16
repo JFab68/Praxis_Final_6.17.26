@@ -28,6 +28,8 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsOfUsePage = lazy(() => import('./pages/TermsOfUsePage'));
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
 const BlogArticlePage = lazy(() => import('./pages/BlogArticlePage'));
+const VoicesPage = lazy(() => import('./pages/VoicesPage'));
+const ContributorSpotlightPage = lazy(() => import('./pages/ContributorSpotlightPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function PageLoader() {
@@ -113,6 +115,8 @@ function App() {
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/news" element={<NewsPage />} />
             <Route path="/news/:slug" element={<BlogArticlePage />} />
+            <Route path="/voices" element={<VoicesPage />} />
+            <Route path="/voices/:slug" element={<ContributorSpotlightPage />} />
             <Route path="/events" element={<EventsPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/donate" element={<DonatePage />} />
