@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import type { HelmetServerState } from 'react-helmet-async';
 import App from './App';
 import articles from './data/articles';
+import contributors from './data/contributors';
 
 export interface PrerenderResult {
   html: string;
@@ -29,6 +30,7 @@ export const PRERENDER_ROUTES: string[] = [
   '/arts',
   '/resources',
   '/news',
+  '/voices',
   '/events',
   '/contact',
   '/donate',
@@ -39,6 +41,7 @@ export const PRERENDER_ROUTES: string[] = [
   '/terms-of-use',
   '/accessibility',
   ...articles.map((article) => `/news/${article.slug}`),
+  ...contributors.map((person) => `/voices/${person.slug}`),
 ];
 
 /**

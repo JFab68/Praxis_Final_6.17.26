@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft, Calendar, Clock, Share2, Twitter, Facebook, Linkedin, ArrowRight } from 'lucide-react';
 import { getArticle } from '../data/articles';
 import articles from '../data/articles';
+import { getContributor } from '../data/contributors';
 import SEOHead from '../components/SEOHead';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,15 +19,25 @@ function readingTime(html: string): number {
 // ─── Article schema for SEO ───
 function articleSchema(article: ReturnType<typeof getArticle>) {
   if (!article) return undefined;
+  const contributor = article.authorSlug ? getContributor(article.authorSlug) : undefined;
+  const absoluteImage = article.image.startsWith('http')
+    ? article.image
+    : `https://praxisinitiative.org${article.image}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.headline,
     description: article.excerpt,
-    image: article.image,
+    image: absoluteImage,
     datePublished: article.date,
-    author: { '@type': 'Organization', name: 'Praxis Initiative' },
-    publisher: { '@type': 'Organization', name: 'Praxis Initiative' },
+    author: contributor
+      ? {
+          '@type': 'Person',
+          name: contributor.name,
+          url: `https://praxisinitiative.org/voices/${contributor.slug}`,
+        }
+      : { '@type': 'Organization', name: 'Praxis Initiative' },
+    publisher: { '@type': 'Organization', name: 'Praxis Initiative', url: 'https://praxisinitiative.org' },
   };
 }
 
@@ -131,6 +142,7 @@ export default function BlogArticlePage() {
   }
 
   const readMin = readingTime(article.bodyHtml);
+  const contributor = article.authorSlug ? getContributor(article.authorSlug) : undefined;
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const shareText = article.headline;
@@ -255,6 +267,34 @@ export default function BlogArticlePage() {
               borderTop: '1px solid rgba(255,255,255,0.1)',
             }}
           >
+            {contributor && (
+              <Link
+                to={`/voices/${contributor.slug}`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                }}
+              >
+                <img
+                  src={contributor.image}
+                  alt={contributor.name}
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    objectPosition: 'top center',
+                    border: '1px solid rgba(0,140,140,0.35)',
+                  }}
+                />
+                <span className="font-sans-body" style={{ fontSize: '14px', color: 'rgba(255,255,255,0.85)' }}>
+                  By <span style={{ color: '#00CCCC', borderBottom: '1px solid rgba(0,204,204,0.35)' }}>{contributor.name}</span>
+                </span>
+              </Link>
+            )}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Calendar size={14} style={{ color: 'rgba(255,255,255,0.4)' }} />
               <span className="font-mono-data" style={{ fontSize: '12px', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase' }}>
@@ -514,20 +554,35 @@ export default function BlogArticlePage() {
             }}
           >
             <img
-              src="/images/john-fabricius.webp"
-              alt="Praxis Initiative"
+              src={contributor ? contributor.image : '/images/john-fabricius.webp'}
+              alt={contributor ? contributor.name : 'Praxis Initiative'}
               loading="lazy"
-              style={{ width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, filter: 'brightness(1.2) contrast(1.05)' }}
+              style={{
+                width: '64px',
+                height: '64px',
+                borderRadius: '50%',
+                objectFit: 'cover',
+                objectPosition: 'top center',
+                flexShrink: 0,
+                filter: contributor ? undefined : 'brightness(1.2) contrast(1.05)',
+              }}
             />
             <div>
               <h3 className="font-serif-display" style={{ fontSize: '16px', fontWeight: 400, color: '#ffffff', marginBottom: '6px' }}>
-                Praxis Initiative
+                {contributor ? contributor.name : 'Praxis Initiative'}
               </h3>
+              {contributor && (
+                <p className="font-mono-data" style={{ fontSize: '10px', letterSpacing: '0.12em', color: '#008C8C', textTransform: 'uppercase', marginBottom: '8px' }}>
+                  {contributor.role}
+                </p>
+              )}
               <p className="font-sans-body" style={{ fontSize: '13px', lineHeight: 1.7, color: 'rgba(255,255,255,0.6)' }}>
-                Praxis Initiative is a 100% system-impacted Arizona nonprofit advancing independent prison oversight, criminal legal system reform, overdose prevention, civic advocacy training, and arts in prison programming. Built by people who know the system firsthand.
+                {contributor
+                  ? contributor.shortBio
+                  : 'Praxis Initiative is a 100% system-impacted Arizona nonprofit advancing independent prison oversight, criminal legal system reform, overdose prevention, civic advocacy training, and arts in prison programming. Built by people who know the system firsthand.'}
               </p>
               <Link
-                to="/about"
+                to={contributor ? `/voices/${contributor.slug}` : '/about'}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -540,7 +595,7 @@ export default function BlogArticlePage() {
                   textTransform: 'uppercase',
                 }}
               >
-                Learn About Us <ArrowRight size={12} />
+                {contributor ? 'View Spotlight' : 'Learn About Us'} <ArrowRight size={12} />
               </Link>
             </div>
           </div>
